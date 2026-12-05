@@ -1,0 +1,40 @@
+[package]
+name = "nsh-fonts"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Cross-platform system font family enumeration for Native Shell apps in Rust and TSX"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/AkaraChen/nshm-fonts"
+readme = "README.md"
+keywords = ["nshm", "nsh", "fonts", "font-families", "gui"]
+categories = ["gui", "os", "text-processing"]
+include = [
+    "/src/**",
+    "/nsh.json",
+    "/README.md",
+    "/LICENSE-APACHE",
+    "/LICENSE-MIT",
+]
+
+[features]
+default = ["nsh"]
+# Native Shell module binding (`#[native_module("nsh-fonts")]`).
+# Disable default features to use `nsh-fonts` as a pure Rust crate.
+nsh = ["dep:nsh-core"]
+
+[dependencies]
+nsh-core = { version = "0.8", optional = true }
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFArray", "CFString"] }
+objc2-core-text = { version = "0.3.2", default-features = false, features = ["std", "CTFontManager"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = ["Win32_Globalization", "Win32_Graphics_DirectWrite"] }
+
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "ios", target_os = "android", target_env = "ohos"))))'.dependencies]
+yeslogic-fontconfig-sys = { version = "6", features = ["dlopen"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+libc = "0.2"
