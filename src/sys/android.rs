@@ -337,10 +337,11 @@ fn name_record_rank(platform_id: u16, encoding_id: u16, language_id: u16, name_i
 }
 
 fn decode_utf16_be(bytes: &[u8]) -> Option<String> {
-    if !bytes.len().is_multiple_of(2) {
+    let (chunks, remainder) = bytes.as_chunks::<2>();
+    if !remainder.is_empty() {
         return None;
     }
-    let units = bytes.chunks_exact(2).map(|pair| u16::from_be_bytes([pair[0], pair[1]]));
+    let units = chunks.iter().copied().map(u16::from_be_bytes);
     char::decode_utf16(units).collect::<Result<String, _>>().ok()
 }
 

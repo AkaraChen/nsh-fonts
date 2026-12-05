@@ -30,18 +30,20 @@ export function Playground() {
         <Text class="text-xs text-muted-foreground">
           {`available: ${available} · crate ${info.version} · ${allFamilies.length} families`}
         </Text>
-        <Text testID="e2e-snapshot" class="text-xs text-muted-foreground">
-          {`E2E_SNAPSHOT:${JSON.stringify(snapshot)}`}
-        </Text>
         <Input
           testID="font-search"
           placeholder="Search font families..."
-          value={query()}
+          autoCorrect={false}
+          autoCapitalize="none"
+          defaultValue=""
           onChange={({ value }) => query.set(value)}
           class="rounded border border-border bg-card px-3 py-2 text-sm text-foreground"
         />
         <Text testID="font-count" class="text-xs text-muted-foreground">
           {`Showing ${filtered().length} of ${allFamilies.length} font families`}
+        </Text>
+        <Text testID="e2e-snapshot" class="text-xs text-muted-foreground">
+          {`E2E_SNAPSHOT:${JSON.stringify(snapshot)}`}
         </Text>
         <View class="gap-1">
           <Each of={filtered()}>

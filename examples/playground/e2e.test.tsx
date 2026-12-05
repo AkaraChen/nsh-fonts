@@ -66,7 +66,7 @@ test("renders and verifies real-platform Fonts results and search filtering", as
     expect(snapshot.available).toBe(true);
     expect(snapshot.families.length > 0).toBe(true);
     expect(snapshot.families).toContain("Helvetica Neue");
-    searchProbe = "Helvetica Neue";
+    searchProbe = "Helvetica";
   } else if (snapshot.platform === "windows") {
     expect(snapshot.available).toBe(true);
     expect(snapshot.families.length > 0).toBe(true);
@@ -98,6 +98,7 @@ test("renders and verifies real-platform Fonts results and search filtering", as
     expect(expectedMatches.length > 0).toBe(true);
 
     await app.type("id:font-search", probe);
+    expect(app.value("id:font-search")).toBe(probe);
     const expectedCountText = `Showing ${expectedMatches.length} of ${snapshot.count} font families`;
     await app.waitUntil(() => app.texts().some((t) => t === expectedCountText));
     expect(app.texts()).toContain(expectedMatches[0]!);
