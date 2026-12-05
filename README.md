@@ -9,14 +9,14 @@ Cross-platform system font family enumeration for [Native Shell](https://nsh.dev
 ### Native Shell TSX app
 
 ```sh
-nsh add github:AkaraChen/nshm-fonts
+nsh add github:AkaraChen/nsh-fonts
 ```
 
 ### Pure Rust crate (without NSH bindings)
 
 ```toml
 [dependencies]
-nsh-fonts = { git = "https://github.com/AkaraChen/nshm-fonts", default-features = false }
+nsh-fonts = { git = "https://github.com/AkaraChen/nsh-fonts", default-features = false }
 ```
 
 Keep default features enabled (`features = ["nsh"]`) to register the `#[native_module("nsh-fonts")]` module automatically for Native Shell apps.
