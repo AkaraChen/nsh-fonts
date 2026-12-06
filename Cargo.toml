@@ -38,3 +38,6 @@ yeslogic-fontconfig-sys = { version = "6", features = ["dlopen"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 libc = "0.2"
+
+[target.'cfg(target_env = "ohos")'.dependencies]
+ohos-drawing-sys = { version = "0.3.5", features = ["api-12"] }

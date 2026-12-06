@@ -20,7 +20,7 @@ pub struct Fonts;
 
 #[module]
 impl Fonts {
-    /// Returns `true` when native system font enumeration is supported on this platform (`false` on web/wasm and HarmonyOS).
+    /// Returns `true` when native system font enumeration is supported on this platform (`false` on web/wasm).
     pub fn available() -> bool {
         crate::available()
     }

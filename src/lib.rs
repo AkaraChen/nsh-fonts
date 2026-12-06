@@ -14,8 +14,8 @@
 //!   to `/system/fonts` on older Android versions.
 //! - **Web (`wasm32`)**: returns an empty list and [`available()`] is `false`
 //!   (browsers gate `window.queryLocalFonts()` behind user activation at the app layer).
-//! - **HarmonyOS / OpenHarmony (`target_env = "ohos"`)**: placeholder returning
-//!   an empty list with [`available()`] set to `false`.
+//! - **HarmonyOS / OpenHarmony (`target_env = "ohos"`)**: queries Native Drawing
+//!   `OH_Drawing_FontParserGetSystemFontList` (API 12+, phone and PC/2-in-1).
 //!
 //! With the default `nsh` feature enabled, this crate registers the
 //! `nsh-fonts` native module (`import { Fonts } from "nsh-fonts"`).
@@ -36,13 +36,9 @@ fn native(registry: &mut nsh_core::prelude::Registry) {
 }
 
 /// Returns `true` when native system font family enumeration is supported on
-/// this platform (`false` on `wasm32` and HarmonyOS/OpenHarmony).
+/// this platform (`false` on `wasm32`).
 pub const fn available() -> bool {
-    cfg!(all(
-        not(target_arch = "wasm32"),
-        not(target_env = "ohos"),
-        any(target_os = "windows", unix)
-    ))
+    cfg!(all(not(target_arch = "wasm32"), any(target_os = "windows", unix)))
 }
 
 /// Returns a sorted, deduplicated list of installed system font family names.

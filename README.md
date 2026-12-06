@@ -36,7 +36,7 @@ if (Fonts.available()) {
 
 | Member | Description |
 |---|---|
-| `Fonts.available()` | Returns `true` when native system font enumeration is supported (`false` on web/`wasm32` and HarmonyOS). |
+| `Fonts.available()` | Returns `true` when native system font enumeration is supported (`false` on web/`wasm32`). |
 | `Fonts.info()` | Returns `{ version: string, available: boolean }` crate metadata. |
 | `Fonts.families()` | Returns sorted, deduplicated system font family names (`string[]`), or `[]` when unavailable. |
 
@@ -61,7 +61,7 @@ if available() {
 | **Linux / BSD** | Fontconfig (`FcFontList` with `FC_FAMILY`) | Dynamically loads `libfontconfig.so.1` via `yeslogic-fontconfig-sys` (`dlopen`), avoiding build-time `-dev` headers and never calling `FcFini()`. |
 | **Android** | NDK `ASystemFontIterator` (API 29+) via `dlopen` + OpenType/TTC `name` table reader | Falls back to scanning `/system/fonts` on Android API < 29. |
 | **Web (`wasm32`)** | Empty list (`available() == false`) | Browsers gate `window.queryLocalFonts()` behind user activation at the app layer. |
-| **HarmonyOS / OpenHarmony (`target_env = "ohos"`)** | Placeholder (`available() == false`) | Routed away from Linux fontconfig; returns an empty list until an OHOS backend is implemented. |
+| **HarmonyOS / OpenHarmony (`target_env = "ohos"`)** | Native Drawing `OH_Drawing_FontParser` (API 12+) via `ohos-drawing-sys` | Lists system font names, preferring each descriptor's `fontFamily` when `GetFontByName` succeeds. Documented for phone and PC/2-in-1 only; returns `[]` on failure. Does **not** scan `/system/fonts` (third-party apps usually lack access). Does not use `nsh-platform-harmonyos` (that crate covers app directories, not fonts). |
 
 ## License
 

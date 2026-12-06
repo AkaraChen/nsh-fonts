@@ -734,6 +734,7 @@ dependencies = [
  "nsh-core",
  "objc2-core-foundation",
  "objc2-core-text",
+ "ohos-drawing-sys",
  "windows",
  "yeslogic-fontconfig-sys",
 ]
@@ -778,6 +779,21 @@ checksum = "0cde0dfb48d25d2b4862161a4d5fcc0e3c24367869ad306b0c9ec0073bfed92d"
 dependencies = [
  "objc2-core-foundation",
 ]
+
+[[package]]
+name = "ohos-drawing-sys"
+version = "0.3.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ebd3a8bc08d3a28d158687990c73b760a39c31b0b7e5b4f8ee649f53872998f1"
+dependencies = [
+ "ohos-sys-opaque-types",
+]
+
+[[package]]
+name = "ohos-sys-opaque-types"
+version = "0.1.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f9bcb2b286419c28f51401c39807cd035999472e8fd07b23878209eebd990851"
 
 [[package]]
 name = "once_cell"

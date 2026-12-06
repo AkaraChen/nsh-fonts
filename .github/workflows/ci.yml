@@ -94,6 +94,35 @@ jobs:
       - name: host unit tests for Android OpenType/TTC name table parser
         if: matrix.run_host_tests
         run: cargo test --lib sys::android -- --nocapture
+      - name: Cache OpenHarmony NDK (API 20)
+        if: matrix.target == 'aarch64-unknown-linux-ohos'
+        id: ohos-ndk
+        uses: actions/cache@v4
+        with:
+          path: ~/ohos-sdk
+          key: ohos-ndk-6.0-release
+      - name: Download OpenHarmony NDK (API 20)
+        if: matrix.target == 'aarch64-unknown-linux-ohos' && steps.ohos-ndk.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/ohos-sdk/openharmony
+          curl -fsSL https://repo.huaweicloud.com/openharmony/os/6.0-Release/ohos-sdk-windows_linux-public.tar.gz | tar -xz -C ~/ohos-sdk --wildcards '*linux/native-linux-*.zip'
+          zip=$(find ~/ohos-sdk -name 'native-linux-*.zip' | head -1)
+          unzip -q "$zip" -d ~/ohos-sdk/openharmony
+          rm -f "$zip"
+      - name: Configure OpenHarmony NDK environment
+        if: matrix.target == 'aarch64-unknown-linux-ohos'
+        run: |
+          OHOS_NDK_HOME="$HOME/ohos-sdk/openharmony"
+          N="$OHOS_NDK_HOME/native"
+          {
+            echo "OHOS_NDK_HOME=$OHOS_NDK_HOME"
+            echo "CC_aarch64_unknown_linux_ohos=$N/llvm/bin/aarch64-unknown-linux-ohos-clang"
+            echo "CXX_aarch64_unknown_linux_ohos=$N/llvm/bin/aarch64-unknown-linux-ohos-clang++"
+            echo "AR_aarch64_unknown_linux_ohos=$N/llvm/bin/llvm-ar"
+            echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_OHOS_LINKER=$N/llvm/bin/aarch64-unknown-linux-ohos-clang"
+            echo "LIBCLANG_PATH=$N/llvm/lib"
+            echo "BINDGEN_EXTRA_CLANG_ARGS_aarch64_unknown_linux_ohos=--target=aarch64-linux-ohos --sysroot=$N/sysroot -D__MUSL__"
+          } >> "$GITHUB_ENV"
       - name: build library for ${{ matrix.target }}
         run: cargo build --lib --target ${{ matrix.target }}
       - name: build pure Rust library for ${{ matrix.target }}
