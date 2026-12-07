@@ -6,11 +6,7 @@ use nsh_fonts::{available, families};
 fn available_matches_target() {
     assert_eq!(
         available(),
-        cfg!(all(
-            not(target_arch = "wasm32"),
-            not(target_env = "ohos"),
-            any(target_os = "windows", unix)
-        ))
+        cfg!(all(not(target_arch = "wasm32"), any(target_os = "windows", unix)))
     );
 }
 

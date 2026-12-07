@@ -44,7 +44,7 @@ function hostFontProbe(families: string[]): { expectedFont: string; query: strin
 test("Fonts.available, Fonts.info, and Fonts.families return sorted unique family names", () => {
   expect(Fonts.available()).toBe(true);
   const info = Fonts.info();
-  expect(info.version).toBe("0.1.0");
+  expect(info.version).toBe("0.2.0");
   expect(info.available).toBe(true);
 
   const families = Fonts.families();
