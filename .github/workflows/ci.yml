@@ -183,6 +183,10 @@ jobs:
       CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_TARGET_DIR: ${{ github.workspace }}/target-nsh-web
+      # nsh-testing 0.9.0 on crates.io omits Screen::chain on wasm32 (longbridge/nsh#5115).
+      # Use the 0.9.0-series nightly for web-e2e until nsh v0.9.1 is released.
+      NSH_WEB_E2E_ARCHIVE: https://github.com/longbridge/nsh/releases/download/nightly/nsh-linux-x86_64.tar.gz
+      NSH_WEB_E2E_WEB_ARCHIVE: https://github.com/longbridge/nsh/releases/download/nightly/nsh-web.tar.gz
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -194,18 +198,18 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target-nsh-web
-          key: nsh-web-e2e-v0.9.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
-          restore-keys: nsh-web-e2e-v0.9.0-
+          key: nsh-web-e2e-nightly-0.9-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
+          restore-keys: nsh-web-e2e-nightly-0.9-
       - name: Install clang, llvm, and verify Chrome
         run: |
           sudo apt-get update && sudo apt-get install -y clang llvm libclang-dev
           llvm-ar --version
           google-chrome --version || chromium --version || chromium-browser --version
-      - name: Install nsh v0.9.0 + web component
+      - name: Install nsh nightly (0.9.0 + #5115 wasm32 fix) + web component
         run: |
           mkdir -p "$HOME/nsh-dist"
-          curl -fsSL "$NSH_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
-          curl -fsSL "$NSH_WEB_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
+          curl -fsSL "$NSH_WEB_E2E_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
+          curl -fsSL "$NSH_WEB_E2E_WEB_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
           echo "$HOME/nsh-dist/nsh/bin" >> "$GITHUB_PATH"
       - run: nsh --version
       - name: playground web E2E
