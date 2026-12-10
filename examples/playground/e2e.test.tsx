@@ -49,7 +49,7 @@ test("renders and verifies real-platform Fonts results and search filtering", as
   expect(raw).toBeDefined();
   const snapshot = JSON.parse(raw!.slice(SNAPSHOT_PREFIX.length)) as PlaygroundSnapshot;
 
-  expect(snapshot.info.version).toBe("0.2.0");
+  expect(snapshot.info.version).toBe("0.3.0");
   expect(snapshot.info.available).toBe(snapshot.available);
   expect(snapshot.count).toBe(snapshot.families.length);
   expect(new Set(snapshot.families).size).toBe(snapshot.families.length);

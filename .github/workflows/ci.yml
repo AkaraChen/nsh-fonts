@@ -12,12 +12,12 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  NSH_VERSION: v0.8.0
-  NSH_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.8.0/nsh-linux-x86_64.tar.gz
-  NSH_WEB_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.8.0/nsh-web.tar.gz
-  NSH_ANDROID_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.8.0/nsh-android.tar.gz
-  NSH_MACOS_ARM64_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.8.0/nsh-macos-arm64.tar.gz
-  NSH_IOS_MACOS_ARM64_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.8.0/nsh-ios-macos-arm64.tar.gz
+  NSH_VERSION: v0.9.0
+  NSH_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-linux-x86_64.tar.gz
+  NSH_WEB_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-web.tar.gz
+  NSH_ANDROID_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-android.tar.gz
+  NSH_MACOS_ARM64_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-macos-arm64.tar.gz
+  NSH_IOS_MACOS_ARM64_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-ios-macos-arm64.tar.gz
 
 jobs:
   lint:
@@ -158,11 +158,11 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             examples/playground/target
-          key: nsh-0.8.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
-          restore-keys: nsh-0.8.0-
+          key: nsh-0.9.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
+          restore-keys: nsh-0.9.0-
       - name: GTK 4 & Fontconfig (Linux host dependencies)
         run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev fontconfig fonts-dejavu-core
-      - name: Install nsh v0.8.0
+      - name: Install nsh v0.9.0
         run: |
           mkdir -p "$HOME/nsh-dist"
           curl -fsSL "$NSH_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
@@ -194,14 +194,14 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target-nsh-web
-          key: nsh-web-e2e-v0.8.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
-          restore-keys: nsh-web-e2e-v0.8.0-
+          key: nsh-web-e2e-v0.9.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
+          restore-keys: nsh-web-e2e-v0.9.0-
       - name: Install clang, llvm, and verify Chrome
         run: |
           sudo apt-get update && sudo apt-get install -y clang llvm libclang-dev
           llvm-ar --version
           google-chrome --version || chromium --version || chromium-browser --version
-      - name: Install nsh v0.8.0 + web component
+      - name: Install nsh v0.9.0 + web component
         run: |
           mkdir -p "$HOME/nsh-dist"
           curl -fsSL "$NSH_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
@@ -234,8 +234,8 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target-nsh-ios
-          key: nsh-ios-e2e-v0.8.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
-          restore-keys: nsh-ios-e2e-v0.8.0-
+          key: nsh-ios-e2e-v0.9.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
+          restore-keys: nsh-ios-e2e-v0.9.0-
       - name: Verify Xcode & boot iOS Simulator
         run: |
           xcode-select -p
@@ -270,7 +270,7 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
               fh.write(f"IOS_SIM_UDID={udid}\n")
           PY
-      - name: Install nsh v0.8.0 + iOS component
+      - name: Install nsh v0.9.0 + iOS component
         run: |
           mkdir -p "$HOME/nsh-dist"
           curl -fsSL "$NSH_MACOS_ARM64_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
@@ -303,8 +303,8 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target-nsh-android
-          key: nsh-android-e2e-v0.8.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
-          restore-keys: nsh-android-e2e-v0.8.0-
+          key: nsh-android-e2e-v0.9.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
+          restore-keys: nsh-android-e2e-v0.9.0-
       - name: Install host build deps & enable KVM
         run: |
           sudo apt-get update && sudo apt-get install -y clang libclang-dev
@@ -324,7 +324,7 @@ jobs:
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;27.2.12479018"
           fi
           ls -la "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/ndk"
-      - name: Install nsh v0.8.0 + Android component
+      - name: Install nsh v0.9.0 + Android component
         run: |
           mkdir -p "$HOME/nsh-dist"
           curl -fsSL "$NSH_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
