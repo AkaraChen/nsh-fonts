@@ -12,12 +12,6 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  NSH_VERSION: v0.9.0
-  NSH_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-linux-x86_64.tar.gz
-  NSH_WEB_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-web.tar.gz
-  NSH_ANDROID_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-android.tar.gz
-  NSH_MACOS_ARM64_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-macos-arm64.tar.gz
-  NSH_IOS_MACOS_ARM64_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-ios-macos-arm64.tar.gz
 
 jobs:
   lint:
@@ -162,11 +156,9 @@ jobs:
           restore-keys: nsh-0.9.0-
       - name: GTK 4 & Fontconfig (Linux host dependencies)
         run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev fontconfig fonts-dejavu-core
-      - name: Install nsh v0.9.0
-        run: |
-          mkdir -p "$HOME/nsh-dist"
-          curl -fsSL "$NSH_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
-          echo "$HOME/nsh-dist/nsh/bin" >> "$GITHUB_PATH"
+      - uses: native-shell/setup-nsh@v1
+        with:
+          version: 0.9.0
       - run: nsh --version
       - name: playground nsh check
         working-directory: examples/playground
@@ -183,10 +175,6 @@ jobs:
       CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_TARGET_DIR: ${{ github.workspace }}/target-nsh-web
-      # nsh-testing 0.9.0 on crates.io omits Screen::chain on wasm32 (longbridge/nsh#5115).
-      # Use the 0.9.0-series nightly for web-e2e until nsh v0.9.1 is released.
-      NSH_WEB_E2E_ARCHIVE: https://github.com/longbridge/nsh/releases/download/nightly/nsh-linux-x86_64.tar.gz
-      NSH_WEB_E2E_WEB_ARCHIVE: https://github.com/longbridge/nsh/releases/download/nightly/nsh-web.tar.gz
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -205,12 +193,12 @@ jobs:
           sudo apt-get update && sudo apt-get install -y clang llvm libclang-dev
           llvm-ar --version
           google-chrome --version || chromium --version || chromium-browser --version
-      - name: Install nsh nightly (0.9.0 + #5115 wasm32 fix) + web component
-        run: |
-          mkdir -p "$HOME/nsh-dist"
-          curl -fsSL "$NSH_WEB_E2E_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
-          curl -fsSL "$NSH_WEB_E2E_WEB_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
-          echo "$HOME/nsh-dist/nsh/bin" >> "$GITHUB_PATH"
+      # nsh-testing 0.9.0 on crates.io omits Screen::chain on wasm32 (longbridge/nsh#5115).
+      # Use the 0.9.0-series nightly for web-e2e until nsh v0.9.1 is released.
+      - uses: native-shell/setup-nsh@v1
+        with:
+          version: nightly
+          components: web
       - run: nsh --version
       - name: playground web E2E
         working-directory: examples/playground
@@ -274,12 +262,10 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
               fh.write(f"IOS_SIM_UDID={udid}\n")
           PY
-      - name: Install nsh v0.9.0 + iOS component
-        run: |
-          mkdir -p "$HOME/nsh-dist"
-          curl -fsSL "$NSH_MACOS_ARM64_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
-          curl -fsSL "$NSH_IOS_MACOS_ARM64_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
-          echo "$HOME/nsh-dist/nsh/bin" >> "$GITHUB_PATH"
+      - uses: native-shell/setup-nsh@v1
+        with:
+          version: 0.9.0
+          components: ios
       - run: nsh --version
       - name: playground iOS Simulator E2E
         working-directory: examples/playground
@@ -328,15 +314,13 @@ jobs:
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;27.2.12479018"
           fi
           ls -la "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/ndk"
-      - name: Install nsh v0.9.0 + Android component
-        run: |
-          mkdir -p "$HOME/nsh-dist"
-          curl -fsSL "$NSH_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
-          curl -fsSL "$NSH_ANDROID_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
-          echo "$HOME/nsh-dist/nsh/bin" >> "$GITHUB_PATH"
+      - uses: native-shell/setup-nsh@v1
+        with:
+          version: 0.9.0
+          components: android
       - run: |
           nsh --version
-          ls -la "$HOME/nsh-dist/nsh/runtime/android/dev"
+          nsh component list
       - name: Run Android Emulator E2E tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
