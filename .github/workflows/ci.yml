@@ -152,13 +152,13 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             examples/playground/target
-          key: nsh-0.10.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
-          restore-keys: nsh-0.10.0-
+          key: nsh-0.11.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
+          restore-keys: nsh-0.11.0-
       - name: GTK 4 & Fontconfig (Linux host dependencies)
         run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev fontconfig fonts-dejavu-core
       - uses: native-shell/setup-nsh@v1
         with:
-          version: 0.10.0
+          version: 0.11.0
       - run: nsh --version
       - name: playground nsh check
         working-directory: examples/playground
@@ -186,8 +186,8 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target-nsh-web
-          key: nsh-web-e2e-v0.10.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
-          restore-keys: nsh-web-e2e-v0.10.0-
+          key: nsh-web-e2e-v0.11.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
+          restore-keys: nsh-web-e2e-v0.11.0-
       - name: Install clang, llvm, and verify Chrome
         run: |
           sudo apt-get update && sudo apt-get install -y clang llvm libclang-dev
@@ -195,7 +195,7 @@ jobs:
           google-chrome --version || chromium --version || chromium-browser --version
       - uses: native-shell/setup-nsh@v1
         with:
-          version: 0.10.0
+          version: 0.11.0
           components: web
       - run: nsh --version
       - name: playground web E2E
@@ -224,8 +224,8 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target-nsh-ios
-          key: nsh-ios-e2e-v0.10.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
-          restore-keys: nsh-ios-e2e-v0.10.0-
+          key: nsh-ios-e2e-v0.11.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
+          restore-keys: nsh-ios-e2e-v0.11.0-
       - name: Verify Xcode & boot iOS Simulator
         run: |
           xcode-select -p
@@ -262,7 +262,7 @@ jobs:
           PY
       - uses: native-shell/setup-nsh@v1
         with:
-          version: 0.10.0
+          version: 0.11.0
           components: ios
       - run: nsh --version
       - name: playground iOS Simulator E2E
@@ -291,8 +291,8 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target-nsh-android
-          key: nsh-android-e2e-v0.10.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
-          restore-keys: nsh-android-e2e-v0.10.0-
+          key: nsh-android-e2e-v0.11.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'nsh.json', 'src/**') }}
+          restore-keys: nsh-android-e2e-v0.11.0-
       - name: Install host build deps & enable KVM
         run: |
           sudo apt-get update && sudo apt-get install -y clang libclang-dev
@@ -314,7 +314,7 @@ jobs:
           ls -la "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/ndk"
       - uses: native-shell/setup-nsh@v1
         with:
-          version: 0.10.0
+          version: 0.11.0
           components: android
       - run: |
           nsh --version
